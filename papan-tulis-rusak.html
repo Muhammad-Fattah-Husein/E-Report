@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="E-Report IDN - platform pengaduan digital untuk menyampaikan laporan, keluhan, dan masukan di lingkungan sekolah." />
     <title>Laporan Papan Tulis Rusak</title>
     <link
       rel="shortcut icon"
@@ -33,6 +34,14 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
     />
+    <script>
+      // Terapkan tema sebelum halaman dirender agar tidak berkedip.
+      try {
+        var savedTheme = localStorage.getItem("er-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-bs-theme", savedTheme || (prefersDark ? "dark" : "light"));
+      } catch (error) {}
+    </script>
   </head>
   <body>
     <!-- Navbar -->
@@ -41,10 +50,10 @@
         class="navbar navbar-expand-lg bg-primary-subtle animate__animated animate__fadeInDown"
       >
         <div class="container-fluid">
-          <a class="navbar-brand d-flex align-items-center gap-2" href="#"
+          <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"
             ><img
               src="assets/images/IDN LOGO.png"
-              alt=""
+              alt="Logo IDN"
               width="30"
               class="d-inline-block align-text-top rounded bg-white"
             /><span class="fw-bold text-primary-emphasis">IDN E-Report</span></a
@@ -111,11 +120,11 @@
               <input
                 class="form-control me-2"
                 type="search"
-                placeholder="Search"
-                aria-label="Search"
+                placeholder="Cari laporan..."
+                aria-label="Cari laporan"
               />
               <button class="btn btn-outline-primary" type="submit">
-                Search
+                Cari
               </button>
             </form>
           </div>
@@ -161,7 +170,7 @@
             <div class="mb-4" style="height: 400px; overflow: hidden">
               <img
                 src="assets/images/papan-tulis.jpg"
-                alt=""
+                alt="Foto papan tulis yang rusak"
                 style="object-fit: cover"
                 class="rounded-3 img-fluid shadow-sm"
               />
@@ -232,24 +241,19 @@
               <div class="card-header fw-bold">Semua Laporan</div>
               <ul class="list-group list-group-flush">
                 <li class="list-group-item">
-                  <i class="fa-solid fa-chevron-right text-primary"></i> Laporan
-                  Meja Rusak
+                  <a class="text-decoration-none text-reset d-flex align-items-center gap-2" href="meja-rusak.html"><i class="fa-solid fa-chevron-right text-primary"></i> Laporan Meja Rusak</a>
                 </li>
                 <li class="list-group-item">
-                  <i class="fa-solid fa-chevron-right text-primary"></i> Laporan
-                  Kursi Rusak
+                  <a class="text-decoration-none text-reset d-flex align-items-center gap-2" href="kursi-rusak.html"><i class="fa-solid fa-chevron-right text-primary"></i> Laporan Kursi Rusak</a>
                 </li>
                 <li class="list-group-item">
-                  <i class="fa-solid fa-chevron-right text-primary"></i> Laporan
-                  Papan Tulis Rusak
+                  <a class="text-decoration-none text-reset d-flex align-items-center gap-2" href="papan-tulis-rusak.html"><i class="fa-solid fa-chevron-right text-primary"></i> Laporan Papan Tulis Rusak</a>
                 </li>
                 <li class="list-group-item">
-                  <i class="fa-solid fa-chevron-right text-primary"></i> Laporan
-                  Maling
+                  <a class="text-decoration-none text-reset d-flex align-items-center gap-2" href="reports.html?q=maling"><i class="fa-solid fa-chevron-right text-primary"></i> Laporan Maling</a>
                 </li>
                 <li class="list-group-item">
-                  <i class="fa-solid fa-chevron-right text-primary"></i> Laporan
-                  Air Mati
+                  <a class="text-decoration-none text-reset d-flex align-items-center gap-2" href="reports.html?q=air%20mati"><i class="fa-solid fa-chevron-right text-primary"></i> Laporan Air Mati</a>
                 </li>
               </ul>
             </div>
@@ -379,7 +383,8 @@
     ></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-      AOS.init();
+      if (window.AOS) AOS.init();
     </script>
+    <script src="assets/app.js"></script>
   </body>
 </html>

@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="E-Report IDN - platform pengaduan digital untuk menyampaikan laporan, keluhan, dan masukan di lingkungan sekolah." />
     <title>User's Guide</title>
     <link
       rel="shortcut icon"
@@ -33,6 +34,14 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
     />
+    <script>
+      // Terapkan tema sebelum halaman dirender agar tidak berkedip.
+      try {
+        var savedTheme = localStorage.getItem("er-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-bs-theme", savedTheme || (prefersDark ? "dark" : "light"));
+      } catch (error) {}
+    </script>
   </head>
   <body>
     <!-- Navbar -->
@@ -41,10 +50,10 @@
         class="navbar navbar-expand-lg bg-primary-subtle animate__animated animate__fadeInDown"
       >
         <div class="container-fluid">
-          <a class="navbar-brand d-flex align-items-center gap-2" href="#"
+          <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"
             ><img
               src="assets/images/IDN LOGO.png"
-              alt=""
+              alt="Logo IDN"
               width="30"
               class="d-inline-block align-text-top rounded bg-white"
             /><span class="fw-bold text-primary-emphasis">IDN E-Report</span></a
@@ -111,11 +120,11 @@
               <input
                 class="form-control me-2"
                 type="search"
-                placeholder="Search"
-                aria-label="Search"
+                placeholder="Cari laporan..."
+                aria-label="Cari laporan"
               />
               <button class="btn btn-outline-primary" type="submit">
-                Search
+                Cari
               </button>
             </form>
           </div>
@@ -132,16 +141,21 @@
               class="col-12"
               src="assets/images/heroSection.png"
               width="60%"
-              alt=""
+              alt="Ilustrasi panduan penggunaan E-Report IDN"
             />
           </div>
           <div class="row">
-            <p class="lh-lg">
-              Selamat datang di panduan penggunaan e-report IDN. Halaman ini
-              dirancang untuk membantu Anda memahami langkah demi langkah cara
-              mengoperasikan platform pelaporan digital kami secara efektif,
-              mulai dari pendaftaran akun hingga pengiriman laporan akhir.
-            </p>
+            <div class="col-md-10">
+              <p class="lh-lg">
+                Selamat datang di panduan penggunaan E-Report IDN. Halaman ini
+                membantu Anda memahami langkah demi langkah cara mengoperasikan
+                platform pelaporan digital kami, mulai dari membuat laporan,
+                menyertakan foto bukti, hingga memantau tindak lanjutnya.
+              </p>
+              <a class="btn btn-primary px-4" href="reports.html#reports">
+                <i class="fa-solid fa-paper-plane me-2"></i> Mulai Buat Laporan
+              </a>
+            </div>
           </div>
         </div>
         <!-- Detailed Step-by-Step Accordion -->
@@ -171,11 +185,12 @@
                   <div class="accordion-body text-secondary lh-lg">
                     <ol class="ps-3 mb-0">
                       <li class="mb-2"><strong>Akses Menu Laporan:</strong> Buka halaman <a href="reports.html" class="text-decoration-none">Semua Laporan</a> melalui navigasi atas.</li>
-                      <li class="mb-2"><strong>Buka Modal Formulir:</strong> Klik tombol <em>"Buat Laporan Baru"</em> atau <em>"Lapor!"</em> yang tertera di bagian atas halaman.</li>
-                      <li class="mb-2"><strong>Lengkapi Identitas & Judul:</strong> Masukkan nama pelapor serta judul laporan yang ringkas dan menggambarkan masalah (misal: <em>Meja Kelas 10 RPL A Rusak</em>).</li>
-                      <li class="mb-2"><strong>Tentukan Kategori & Lokasi:</strong> Pilih kategori yang sesuai (Fasilitas, Akademik, atau Asrama) serta cantumkan lokasi ruangan secara spesifik.</li>
-                      <li class="mb-2"><strong>Uraikan Masalah:</strong> Ceritakan kronologi atau kondisi kerusakan di kolom deskripsi.</li>
-                      <li class="mb-2"><strong>Kirim:</strong> Klik tombol <em>Kirim Laporan</em> untuk mengirimkan data ke sistem database sekolah.</li>
+                      <li class="mb-2"><strong>Buka Formulir:</strong> Klik tombol <em>"Lapor!"</em> di bagian atas halaman.</li>
+                      <li class="mb-2"><strong>Isi Judul:</strong> Tulis judul yang ringkas dan menggambarkan masalah, misalnya <em>Meja Kelas 10 RPL A Rusak</em>.</li>
+                      <li class="mb-2"><strong>Pilih Kategori:</strong> Pilih Fasilitas, Akademik, atau Asrama sesuai masalah yang dilaporkan.</li>
+                      <li class="mb-2"><strong>Uraikan Masalah:</strong> Ceritakan kronologi atau kondisi kerusakan pada kolom deskripsi.</li>
+                      <li class="mb-2"><strong>Tambah Foto (opsional):</strong> Unggah foto bukti berukuran maksimal 180 KB agar tetap tersimpan di browser.</li>
+                      <li class="mb-2"><strong>Kirim:</strong> Klik tombol <em>Lapor</em>. Laporan Anda langsung muncul di daftar dan tersimpan di perangkat ini.</li>
                     </ol>
                   </div>
                 </div>
@@ -397,7 +412,8 @@
     ></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-      AOS.init();
+      if (window.AOS) AOS.init();
     </script>
+    <script src="assets/app.js"></script>
   </body>
 </html>

@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="E-Report IDN - platform pengaduan digital untuk menyampaikan laporan, keluhan, dan masukan di lingkungan sekolah." />
     <title>E-Report IDN</title>
     <link
       rel="shortcut icon"
@@ -33,6 +34,14 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
     />
+    <script>
+      // Terapkan tema sebelum halaman dirender agar tidak berkedip.
+      try {
+        var savedTheme = localStorage.getItem("er-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-bs-theme", savedTheme || (prefersDark ? "dark" : "light"));
+      } catch (error) {}
+    </script>
   </head>
   <body>
     <!-- Navbar -->
@@ -41,10 +50,10 @@
         class="navbar navbar-expand-lg bg-primary-subtle animate__animated animate__fadeInDown"
       >
         <div class="container-fluid">
-          <a class="navbar-brand d-flex align-items-center gap-2" href="#"
+          <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"
             ><img
               src="assets/images/IDN LOGO.png"
-              alt=""
+              alt="Logo IDN"
               width="30"
               class="d-inline-block align-text-top rounded bg-white"
             /><span class="fw-bold text-primary-emphasis">IDN E-Report</span></a
@@ -101,11 +110,11 @@
               <input
                 class="form-control me-2"
                 type="search"
-                placeholder="Search"
-                aria-label="Search"
+                placeholder="Cari laporan..."
+                aria-label="Cari laporan"
               />
               <button class="btn btn-outline-primary" type="submit">
-                Search
+                Cari
               </button>
             </form>
           </div>
@@ -144,7 +153,7 @@
             <div
               class="col d-flex justify-content-center justify-content-lg-end animate__animated animate__fadeInRight animate__delay-2s"
             >
-              <img src="assets/images/hero.png" alt="" />
+              <img src="assets/images/hero.png" alt="Ilustrasi pengaduan digital E-Report IDN" />
             </div>
           </div>
         </div>
@@ -157,9 +166,8 @@
               <h1
                 class="fw-bold mb-4 text-primary"
                 data-aos-once="true"
-                data-aos-once="true"
                 data-aos="fade-up"
-                data-aos-delay=" 300"
+                data-aos-delay="300"
                 data-aos-duration="500"
               >
                 Tentang Kami
@@ -174,7 +182,7 @@
                 E-Report IDN merupakan platform pengaduan digital yang dirancang
                 untuk memudahkan seluruh warga sekolah dalam menyampaikan
                 keluhan, laporan, maupun masukan secara mudah, aman, dan
-                terstruktur.Kami percaya bahwa setiap permasalahan layak untuk
+                terstruktur. Kami percaya bahwa setiap permasalahan layak untuk
                 didengar. Melalui E-Report IDN, setiap laporan dapat disampaikan
                 kepada pihak yang berwenang untuk diproses dan ditindaklanjuti
                 dengan lebih efektif.
@@ -185,7 +193,7 @@
                 data-aos-delay="600"
                 data-aos-duration="500"
                 src="assets/images/Tentang kami.png"
-                alt=""
+                alt="Ilustrasi tim E-Report IDN"
               />
             </div>
           </div>
@@ -270,6 +278,51 @@
           </div>
         </div>
       </section>
+      <!-- How It Works Section -->
+      <section id="cara-kerja">
+        <div class="container">
+          <div class="text-center mb-5" data-aos="fade-up">
+            <span class="er-eyebrow">Cara Kerja</span>
+            <h1 class="fw-bold text-primary">Lapor dalam 3 Langkah Mudah</h1>
+            <p class="text-muted">
+              Tidak perlu ribet. Cukup buka halaman laporan, isi formulir, dan pantau
+              tindak lanjutnya bersama E-Report IDN.
+            </p>
+          </div>
+          <div class="row g-4 text-center">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+              <div class="card h-100 p-4">
+                <span class="step-number mx-auto mb-3">1</span>
+                <h4 class="fw-bold">Buat Laporan</h4>
+                <p class="text-muted mb-0">
+                  Klik tombol <strong>Lapor!</strong>, isi judul, kategori, dan
+                  ceritakan masalah yang terjadi.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+              <div class="card h-100 p-4">
+                <span class="step-number mx-auto mb-3">2</span>
+                <h4 class="fw-bold">Kirim &amp; Tersimpan</h4>
+                <p class="text-muted mb-0">
+                  Laporan langsung masuk ke daftar laporan dan dapat dicari kapan
+                  saja di browser ini.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+              <div class="card h-100 p-4">
+                <span class="step-number mx-auto mb-3">3</span>
+                <h4 class="fw-bold">Pantau Status</h4>
+                <p class="text-muted mb-0">
+                  Lihat status diproses, beri komentar, dan ikuti perkembangan
+                  laporan Anda.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
       <!-- Recent Section -->
       <section id="recent">
         <div class="container text-center">
@@ -305,7 +358,7 @@
                 </div>
                 <img
                   src="assets/images/meja-rusak.jpg"
-                  alt=""
+                  alt="Foto meja siswa yang rusak"
                   style="height: 350px; object-fit: cover"
                   class="rounded-2"
                 />
@@ -352,7 +405,7 @@
                 </div>
                 <img
                   src="assets/images/kusi-rusak.jpg"
-                  alt=""
+                  alt="Foto kursi siswa yang rusak"
                   style="height: 350px; object-fit: cover"
                   class="rounded-2"
                 />
@@ -400,7 +453,7 @@
                 </div>
                 <img
                   src="assets/images/papan-tulis.jpg"
-                  alt=""
+                  alt="Foto papan tulis yang rusak"
                   style="height: 350px; object-fit: cover"
                   class="rounded-2"
                 />
@@ -475,7 +528,7 @@
                     id="faqOne"
                     class="accordion-collapse collapse"
                     aria-labelledby="flush-headingOne"
-                    data-bs-parent="#accordionFlushExample"
+                    data-bs-parent="#accordionExample"
                   >
                     <div class="accordion-body">
                       E-Report IDN adalah platform pengaduan digital yang
@@ -510,7 +563,7 @@
                     id="faqTwo"
                     class="accordion-collapse collapse"
                     aria-labelledby="flush-headingTwo"
-                    data-bs-parent="#accordionFlushExample"
+                    data-bs-parent="#accordionExample"
                   >
                     <div class="accordion-body">
                       Pengguna dapat melaporkan berbagai permasalahan seperti
@@ -545,7 +598,7 @@
                     id="faqThree"
                     class="accordion-collapse collapse"
                     aria-labelledby="flush-headingThree"
-                    data-bs-parent="#accordionFlushExample"
+                    data-bs-parent="#accordionExample"
                   >
                     <div class="accordion-body">
                       Identitas dan isi laporan akan dijaga kerahasiaannya dan
@@ -563,7 +616,7 @@
                   data-aos-duration="1000"
                   data-aos-delay="250"
                 >
-                  <h2 class="accordion-header" id="flush-headingThree">
+                  <h2 class="accordion-header" id="flush-headingFour">
                     <button
                       class="accordion-button collapsed bg-primary text-white shadow"
                       type="button"
@@ -578,8 +631,8 @@
                   <div
                     id="faqFour"
                     class="accordion-collapse collapse"
-                    aria-labelledby="flush-headingThree"
-                    data-bs-parent="#accordionFlushExample"
+                    aria-labelledby="flush-headingFour"
+                    data-bs-parent="#accordionExample"
                   >
                     <div class="accordion-body">
                       Pilih menu Buat Laporan, isi informasi yang diperlukan,
@@ -597,7 +650,7 @@
                   data-aos-duration="1000"
                   data-aos-delay="300"
                 >
-                  <h2 class="accordion-header" id="flush-headingThree">
+                  <h2 class="accordion-header" id="flush-headingFive">
                     <button
                       class="accordion-button collapsed bg-primary text-white shadow"
                       type="button"
@@ -612,8 +665,8 @@
                   <div
                     id="faqFive"
                     class="accordion-collapse collapse"
-                    aria-labelledby="flush-headingThree"
-                    data-bs-parent="#accordionFlushExample"
+                    aria-labelledby="flush-headingFive"
+                    data-bs-parent="#accordionExample"
                   >
                     <div class="accordion-body">
                       Status laporan dapat dipantau melalui menu Laporan Saya,
@@ -631,7 +684,7 @@
                   data-aos-duration="1000"
                   data-aos-delay="350"
                 >
-                  <h2 class="accordion-header" id="flush-headingThree">
+                  <h2 class="accordion-header" id="flush-headingSix">
                     <button
                       class="accordion-button collapsed bg-primary text-white shadow"
                       type="button"
@@ -646,8 +699,8 @@
                   <div
                     id="faqSix"
                     class="accordion-collapse collapse"
-                    aria-labelledby="flush-headingThree"
-                    data-bs-parent="#accordionFlushExample"
+                    aria-labelledby="flush-headingSix"
+                    data-bs-parent="#accordionExample"
                   >
                     <div class="accordion-body">
                       Setiap laporan membutuhkan waktu penanganan yang berbeda,
@@ -659,6 +712,23 @@
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Call to Action -->
+      <section id="cta">
+        <div class="container">
+          <div class="cta-banner p-5 text-center" data-aos="zoom-in">
+            <i class="fa-solid fa-bullhorn fa-3x mb-3"></i>
+            <h2 class="fw-bold mb-3">Punya masalah di sekitar sekolah?</h2>
+            <p class="mb-4 opacity-75">
+              Sampaikan laporan Anda sekarang. Setiap masukan membantu menciptakan
+              lingkungan belajar yang lebih baik.
+            </p>
+            <a class="btn btn-light btn-lg px-4" href="reports.html#reports">
+              <i class="fa-solid fa-paper-plane me-2"></i> Buat Laporan
+            </a>
           </div>
         </div>
       </section>
@@ -771,7 +841,8 @@
     ></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-      AOS.init();
+      if (window.AOS) AOS.init();
     </script>
+    <script src="assets/app.js"></script>
   </body>
 </html>

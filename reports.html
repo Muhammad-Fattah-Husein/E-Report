@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="E-Report IDN - platform pengaduan digital untuk menyampaikan laporan, keluhan, dan masukan di lingkungan sekolah." />
     <title>Semua Laporan</title>
     <link
       rel="shortcut icon"
@@ -33,6 +34,14 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
     />
+    <script>
+      // Terapkan tema sebelum halaman dirender agar tidak berkedip.
+      try {
+        var savedTheme = localStorage.getItem("er-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-bs-theme", savedTheme || (prefersDark ? "dark" : "light"));
+      } catch (error) {}
+    </script>
   </head>
   <body>
     <!-- Navbar -->
@@ -41,10 +50,10 @@
         class="navbar navbar-expand-lg bg-primary-subtle animate__animated animate__fadeInDown"
       >
         <div class="container-fluid">
-          <a class="navbar-brand d-flex align-items-center gap-2" href="#"
+          <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"
             ><img
               src="assets/images/IDN LOGO.png"
-              alt=""
+              alt="Logo IDN"
               width="30"
               class="d-inline-block align-text-top rounded bg-white"
             /><span class="fw-bold text-primary-emphasis">IDN E-Report</span></a
@@ -111,11 +120,11 @@
               <input
                 class="form-control me-2"
                 type="search"
-                placeholder="Search"
-                aria-label="Search"
+                placeholder="Cari laporan..."
+                aria-label="Cari laporan"
               />
               <button class="btn btn-outline-primary" type="submit">
-                Search
+                Cari
               </button>
             </form>
           </div>
@@ -162,40 +171,46 @@
         </div>
 
         <!-- Filter & Search -->
-        <div class="row mb-4 g-2 align-content-center">
-          <div class="col-lg-4 col-md-6 mb-3">
-            <input
-              type="text"
-              class="form-control shadow-sm"
-              placeholder="Cari laporan..."
-            />
+        <div class="report-toolbar mb-4">
+          <div class="row g-2 align-items-center">
+            <div class="col-lg-4 col-md-6">
+              <input
+                id="reportSearch"
+                type="search"
+                class="form-control shadow-sm"
+                placeholder="Cari laporan..."
+                aria-label="Cari laporan"
+              />
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <select id="categoryFilter" class="form-select shadow-sm" aria-label="Filter kategori">
+                <option value="" selected>Semua Kategori</option>
+                <option value="fasilitas">Fasilitas</option>
+                <option value="asrama">Asrama</option>
+                <option value="akademik">Akademik</option>
+              </select>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <select id="sortSelect" class="form-select shadow-sm" aria-label="Urutkan laporan">
+                <option value="newest" selected>Terbaru</option>
+                <option value="oldest">Terlama</option>
+                <option value="popular">Terpopuler</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <button id="filterButton" type="button" class="btn btn-primary w-100 shadow-sm">
+                <i class="fa-solid fa-filter"></i>
+                Filter
+              </button>
+            </div>
           </div>
-          <div class="col-lg-3 col-md-6 mb-3">
-            <select class="form-select shadow-sm">
-              <option selected>Filter Kategori</option>
-              <option value="fasilitas">Fasilitas</option>
-              <option value="asrama">Asrama</option>
-              <option value="akademik">Akademik</option>
-            </select>
-          </div>
-          <div class="col-lg-3 col-md-6 mb-3">
-            <select class="form-select shadow-sm">
-              <option selected>Urutkan</option>
-              <option value="newest">Terbaru</option>
-              <option value="oldest">Terlama</option>
-              <option value="popular">Terpopuler</option>
-            </select>
-          </div>
-          <div class="col-md-2">
-            <button class="btn btn-primary w-100 shadow-sm">
-              <i class="fa-solid fa-filter"></i>
-              Filter
-            </button>
+          <div class="mt-3">
+            <span id="resultsCount" class="results-count" aria-live="polite">Memuat laporan...</span>
           </div>
         </div>
 
         <!-- all Reports -->
-        <div class="service row">
+        <div class="service row" id="reportGrid">
           <div class="col-sm-12 col-lg-4 col-md-6 mb-3 rounded-5">
             <div class="card">
               <div
@@ -206,7 +221,7 @@
               </div>
               <img
                 src="assets/images/meja-rusak.jpg"
-                alt=""
+                alt="Foto meja siswa yang rusak"
                 style="height: 350px; object-fit: cover"
                 class="rounded-2"
               />
@@ -244,7 +259,7 @@
               </div>
               <img
                 src="assets/images/kusi-rusak.jpg"
-                alt=""
+                alt="Foto kursi siswa yang rusak"
                 style="height: 350px; object-fit: cover"
                 class="rounded-2"
               />
@@ -282,7 +297,7 @@
               </div>
               <img
                 src="assets/images/papan-tulis.jpg"
-                alt=""
+                alt="Foto papan tulis yang rusak"
                 style="height: 350px; object-fit: cover"
                 class="rounded-2"
               />
@@ -320,7 +335,7 @@
               </div>
               <img
                 src="assets/images/papan-tulis.jpg"
-                alt=""
+                alt="Foto papan tulis yang rusak"
                 style="height: 350px; object-fit: cover"
                 class="rounded-2"
               />
@@ -358,7 +373,7 @@
               </div>
               <img
                 src="assets/images/papan-tulis.jpg"
-                alt=""
+                alt="Foto papan tulis yang rusak"
                 style="height: 350px; object-fit: cover"
                 class="rounded-2"
               />
@@ -396,7 +411,7 @@
               </div>
               <img
                 src="assets/images/papan-tulis.jpg"
-                alt=""
+                alt="Foto papan tulis yang rusak"
                 style="height: 350px; object-fit: cover"
                 class="rounded-2"
               />
@@ -434,7 +449,7 @@
               </div>
               <img
                 src="assets/images/papan-tulis.jpg"
-                alt=""
+                alt="Foto papan tulis yang rusak"
                 style="height: 350px; object-fit: cover"
                 class="rounded-2"
               />
@@ -472,7 +487,7 @@
               </div>
               <img
                 src="assets/images/papan-tulis.jpg"
-                alt=""
+                alt="Foto papan tulis yang rusak"
                 style="height: 350px; object-fit: cover"
                 class="rounded-2"
               />
@@ -510,7 +525,7 @@
               </div>
               <img
                 src="assets/images/papan-tulis.jpg"
-                alt=""
+                alt="Foto papan tulis yang rusak"
                 style="height: 350px; object-fit: cover"
                 class="rounded-2"
               />
@@ -559,16 +574,17 @@
                   type="button"
                   class="btn-close btn-close-white"
                   data-bs-dismiss="modal"
-                  aria-label="Close"
+                  aria-label="Tutup"
                 ></button>
               </div>
-              <form action="">
+              <form id="reportForm" novalidate>
                 <div class="modal-body p-4">
                   <div class="mb-3">
-                    <label for="" class="form-label fw-semibold"
+                    <label for="reportTitle" class="form-label fw-semibold"
                       >Judul Laporan</label
                     >
                     <input
+                      id="reportTitle"
                       type="text"
                       class="form-control"
                       placeholder="Masukkan Judul Laporan"
@@ -576,37 +592,37 @@
                     />
                   </div>
                   <div class="mb-3">
-                    <label for="" class="form-label fw-semibold"
+                    <label for="reportCategory" class="form-label fw-semibold"
                       >Kategori</label
                     >
-                    <select class="form-select" name="" id="">
+                    <select id="reportCategory" class="form-select" required>
                       <option value="">Pilih Kategori</option>
-                      <option value="">Akademik</option>
-                      <option value="">Asrama</option>
-                      <option value="">Fasilitas</option>
+                      <option value="Akademik">Akademik</option>
+                      <option value="Asrama">Asrama</option>
+                      <option value="Fasilitas">Fasilitas</option>
                     </select>
                   </div>
                   <div class="mb-3">
-                    <label for="">Deskripsi Laporan</label>
+                    <label for="reportDescription" class="form-label fw-semibold">Deskripsi Laporan</label>
                     <textarea
+                      id="reportDescription"
                       class="form-control"
                       rows="4"
-                      name=""
-                      id=""
                       placeholder="Tulis Laporan Anda"
+                      required
                     ></textarea>
                   </div>
                   <div class="mb-3">
-                    <label class="form-label fw-semibold" for=""
-                      >Upload Foto</label
+                    <label class="form-label fw-semibold" for="reportPhoto"
+                      >Upload Foto (opsional, maks. 180 KB)</label
                     >
                     <input
+                      id="reportPhoto"
                       type="file"
                       class="form-control"
-                      name=""
-                      id=""
                       accept="image/*"
                     />
+                    <div class="form-text">Foto besar akan diganti dengan gambar default agar tetap bisa disimpan.</div>
                   </div>
                 </div>
 
@@ -619,7 +635,7 @@
                     Tutup
                   </button>
 
-                  <button type="" class="btn btn-primary">
+                  <button type="submit" class="btn btn-primary">
                     <i class="fa-solid fa-paper-plane"></i>
                     Lapor
                   </button>
@@ -629,20 +645,8 @@
           </div>
         </div>
         <!-- Pagination -->
-        <nav aria-label="Page navigation example">
-          <ul class="pagination justify-content-center">
-            <li class="page-item disabled">
-              <a class="page-link" href="#">Sebelumnya</a>
-            </li>
-            <li class="page-item">
-              <a class="page-link active" href="#">1</a>
-            </li>
-            <li class="page-item"><a class="page-link" href="#">2</a></li>
-            <li class="page-item"><a class="page-link" href="#">3</a></li>
-            <li class="page-item">
-              <a class="page-link" href="#">Setelahnya</a>
-            </li>
-          </ul>
+        <nav aria-label="Navigasi halaman laporan">
+          <ul id="reportPagination" class="pagination justify-content-center"></ul>
         </nav>
       </div>
     </section>
@@ -755,7 +759,8 @@
     ></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-      AOS.init();
+      if (window.AOS) AOS.init();
     </script>
+    <script src="assets/app.js"></script>
   </body>
 </html>
