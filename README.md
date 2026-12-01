@@ -2,18 +2,6 @@
 
 Website statis untuk platform pengaduan digital sekolah. Dibangun dengan HTML, Bootstrap 5, Font Awesome, AOS, dan JavaScript murni (tanpa framework/backend).
 
-## Cara menjalankan
-
-Buka `index.html` langsung di browser, atau jalankan server lokal agar semua tautan dan `localStorage` bekerja konsisten:
-
-```bash
-python -m http.server 8000
-```
-
-Lalu buka `http://localhost:8000/index.html`.
-
-> Bootstrap, Font Awesome, Google Fonts, dan AOS dimuat dari CDN. Pastikan browser terhubung internet saat membuka website.
-
 ## Halaman
 
 | File | Isi |
@@ -27,7 +15,7 @@ Lalu buka `http://localhost:8000/index.html`.
 ## Penyempurnaan yang ditambahkan
 
 - **Desain sistem bersama** (`assets/style.css`): variasi warna via CSS variables, navbar sticky dengan efek blur, kartu dengan hover, badge status, timeline status, tombol melayang, toast, dan penyesuaian responsif.
-- **Mode terang/gelap**: tombol bulan/matahari di kanan bawah; pilihan tersimpan di `localStorage` dan mengikuti preferensi sistem pada kunjungan pertama.
+- **Mode terang/gelap**: tema terang digunakan secara default; tombol bulan/matahari di kanan bawah untuk mengganti tema, dan pilihan tersimpan di `localStorage`.
 - **Interaksi nyata** (`assets/app.js`):
   - Pencarian di navbar mengarah ke halaman laporan dengan kata kunci (`?q=`).
   - Pencarian, filter kategori, urutan (terbaru/terlama/terpopuler), paginasi, dan notifikasi "tidak ada hasil" berfungsi penuh.
